@@ -1,26 +1,33 @@
-import math
-
-def alphabeta(node, maximizing, alpha, beta):
-    if not isinstance(node, list):
+def alpha_beta(node, ismax, alpha, beta):
+    if isinstance(node, int):
         return node
-    if maximizing:
-        best = -math.inf
+    
+    if ismax:
+        best = -1000
+
         for child in node:
-            value = alphabeta(child, False, alpha, beta)
-            best = max(best, value)
+            value = alpha_beta(child, False, alpha, beta)
+
+            best = max(best,value)
             alpha = max(alpha, best)
-            if beta <= alpha:
-                break
-        return best
-    else:
-        best = math.inf
-        for child in node:
-            value = alphabeta(child, True, alpha, beta)
-            best = min(best, value)
-            beta = min(beta, best)
-            if beta <= alpha:
+
+            if beta<=alpha:
                 break
         return best
 
-tree = [[[3, 5], [6, 9]], [[1, 2], [0, -1]]]
-print(alphabeta(tree, True, -math.inf, math.inf))
+    else:
+        best = 1000
+       
+        for child in node:
+            value = alpha_beta(child, True, alpha, beta)
+
+            best = min(best, value)
+            beta = min(best,beta)
+            if beta<=alpha:
+                break
+        return best
+
+
+scores = [[9], [1,5], [2,6,3], [0,7,4,8]]
+result = alpha_beta(scores, True, -1000, 1000)
+print(result)
